@@ -1,1 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tudis Tribe Nfp | Community Empowerment &amp; Family Support</title>
+    <meta name="description" content="Tudis Tribe Nfp (tudistribenfp.bond) — Dedicated 501(c)(3) nonprofit organization empowering families, supporting community youth, and fostering sustainable growth in Rock Island, Illinois and beyond.">
 
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        tribe: {
+                            navy: '#1B2A4A',
+                            navyLight: '#243b67',
+                            gold: '#D97706',
+                            goldLight: '#F59E0B',
+                            teal: '#0D9488',
+                            tealDark: '#0F766E',
+                            surface: '#F8FAFC'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(27, 42, 74, 0.06)',
+                        'card': '0 12px 32px -6px rgba(27, 42, 74, 0.10)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Multi-page view routing transitions */
+        .page-view {
+            display: none;
+            animation: viewFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .page-view.active {
+            display: block;
+        }
+        @keyframes viewFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Active navigation link indicator */
+        .nav-link.active-nav {
+            color: #D97706;
+            font-weight: 700;
+            position: relative;
+        }
+        .nav-link.active-nav::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2.5px;
+            background: linear-gradient(90deg, #D97706, #0D9488);
+            border-radius: 9999px;
+        }
+
+        /* Toast notification animation */
+        #toast-notification {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+        #toast-notification.toast-hidden {
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+        }
+        #toast-notification.toast-visible {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8FAFC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="bg-tribe-surface text-slate-800 font-sans antialiased selection:bg-amber-100 selection:text-amber-900 flex flex-col min-h-screen">
+
+    <!-- =========================================================
+         TOP OFFICIAL NONPROFIT VERIFICATION BAR
+    ========================================================== -->
+    <div class="bg-tribe-navy text-slate-200 text-xs py-2.5 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1.5 text-center sm:text-left">
+            <div class="flex items-center gap-2.5 flex-wrap justify-center">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                    Registered 501(c)(3) Nonprofit
+                </span>
+                <span>EIN: <strong class="text-white font-semibold tracking-wide">26-0469816</strong></span>
+                <span class="hidden md:inline text-slate-500">•</span>
+                <span class="hidden md:inline text-slate-300">Rock Island, IL 61201</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="mailto:query@tudistribenfp.bond" class="hover:text-amber-300 transition-colors flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-tribe-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    <span>query@tudistribenfp.bond</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         STICKY HEADER & PRIMARY NAVIGATION
+    ========================================================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Organization Brand Identity -->
+                <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3.5 text-left group focus:outline-none cursor-pointer">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-tribe-navy via-tribe-navyLight to-tribe-gold flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform relative">
+                        <!-- Community / Tribe Emblem -->
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-tribe-gold border-2 border-white"></span>
+                    </div>
+                    <div>
+                        <span class="block font-heading font-extrabold text-base sm:text-lg text-tribe-navy tracking-tight leading-tight">
+                            TUDIS TRIBE
+                        </span>
+                        <span class="block text-[11px] font-bold text-amber-600 tracking-widest uppercase">
+                            NFP ORGANIZATION
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-7" aria-label="Main Navigation">
+                    <button type="button" onclick="navigateTo('home')" data-nav="home" class="nav-link active-nav text-sm font-medium text-slate-600 hover:text-amber-600 transition-colors py-2 cursor-pointer">
+                        Home
+                    </button>
+                    <button type="button" onclick="navigateTo('about')" data-nav="about" class="nav-link text-sm font-medium text-slate-600 hover:text-amber-600 transition-colors py-2 cursor-pointer">
+                        About Us
+                    </button>
+                    <button type="button" onclick="navigateTo('contact')" data-nav="contact" class="nav-link text-sm font-medium text-slate-600 hover:text-amber-600 transition-colors py-2 cursor-pointer">
+                        Contact Us
+                    </button>
+                    <button type="button" onclick="navigateTo('privacy')" data-nav="privacy" class="nav-link text-sm font-medium text-slate-600 hover:text-amber-600 transition-colors py-2 cursor-pointer">
+                        Privacy Policy
+                    </button>
+                    <button type="button" onclick="navigateTo('terms')" data-nav="terms" class="nav-link text-sm font-medium text-slate-600 hover:text-amber-600 transition-colors py-2 cursor-pointer">
+                        Terms of Use
+                    </button>
+                </nav>
+
+                <!-- Desktop CTA Button -->
+                <div class="hidden lg:flex items-center gap-3">
+                    <button type="button" onclick="openDonateModal()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-amber-700 hover:brightness-105 text-white font-semibold text-sm shadow-sm hover:shadow-md transition-all flex items-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        <span>Support Our Cause</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Controls -->
+                <div class="flex items-center gap-2 lg:hidden">
+                    <button type="button" onclick="openDonateModal()" class="px-3.5 py-2 rounded-lg bg-amber-600 text-white font-semibold text-xs shadow-sm cursor-pointer">
+                        Donate
+                    </button>
+                    <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-expanded="false" aria-label="Toggle Navigation Menu" class="p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
+            <button type="button" onclick="navigateTo('home'); toggleMobileMenu()" data-nav="home" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-amber-700 bg-amber-50 cursor-pointer">
+                Home
+            </button>
+            <button type="button" onclick="navigateTo('about'); toggleMobileMenu()" data-nav="about" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 cursor-pointer">
+                About Us
+            </button>
+            <button type="button" onclick="navigateTo('contact'); toggleMobileMenu()" data-nav="contact" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 cursor-pointer">
+                Contact Us
+            </button>
+            <button type="button" onclick="navigateTo('privacy'); toggleMobileMenu()" data-nav="privacy" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 cursor-pointer">
+                Privacy Policy
+            </button>
+            <button type="button" onclick="navigateTo('terms'); toggleMobileMenu()" data-nav="terms" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 cursor-pointer">
+                Terms of Use
+            </button>
+            <div class="pt-3 px-1">
+                <button type="button" onclick="toggleMobileMenu(); openDonateModal()" class="w-full py-3.5 rounded-xl bg-tribe-navy text-white font-semibold text-sm shadow cursor-pointer">
+                    Support Our Cause (EIN: 26-0469816)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         MAIN CONTENT VIEWS
+    ========================================================== -->
+    <main class="flex-grow">
+
+        <!-- =====================================================
+             VIEW 1: HOME PAGE
+        ====================================================== -->
+        <section id="view-home" class="page-view active">
+            <!-- Hero Banner with High-Resolution Community Background & Overlay -->
+            <div class="relative bg-tribe-navy text-white overflow-hidden">
+                <!-- Background Image with Reliable SVG Fallback -->
+                <img 
+                    src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=1800&q=80" 
+                    alt="Diverse community members collaborating and supporting each other" 
+                    onerror="handleImageFallback(this, 'Tudis Tribe Community Impact')"
+                    class="absolute inset-0 w-full h-full object-cover object-center opacity-25"
+                >
+                <div class="absolute inset-0 bg-gradient-to-r from-tribe-navy via-tribe-navy/90 to-tribe-navyLight/75"></div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <!-- Left Hero Content -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-amber-300 text-xs sm:text-sm font-semibold">
+                                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                                <span>Empowering Families &amp; Youth in Rock Island, Illinois</span>
+                            </div>
+
+                            <h1 class="font-heading text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.12]">
+                                Building Stronger Communities Together at <span class="text-amber-400">Tudis Tribe Nfp</span>
+                            </h1>
+
+                            <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+                                <strong>Tudis Tribe Nfp</strong> is a registered 501(c)(3) nonprofit organization dedicated to fostering community resilience, youth mentorship, family assistance, and sustainable grassroots development.
+                            </p>
+
+                            <!-- Primary Clickable Action Buttons -->
+                            <div class="flex flex-wrap items-center gap-4 pt-2">
+                                <button type="button" onclick="scrollToPrograms()" class="px-6 py-3.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm sm:text-base shadow-lg hover:shadow-xl transition-all flex items-center gap-2 cursor-pointer">
+                                    <span>Explore Our Programs</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </button>
+                                <button type="button" onclick="openDonateModal()" class="px-6 py-3.5 rounded-xl bg-tribe-gold hover:bg-amber-600 text-white font-semibold text-sm sm:text-base shadow-lg hover:shadow-xl transition-all flex items-center gap-2 cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                                    <span>Support Our Cause</span>
+                                </button>
+                                <button type="button" onclick="navigateTo('contact')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/25 font-semibold text-sm sm:text-base transition-all cursor-pointer">
+                                    Contact Us
+                                </button>
+                            </div>
+
+                            <!-- Verification Badges -->
+                            <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-300">
+                                <div class="flex items-center gap-1.5">
+                                    <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                    <span>Tax-Exempt EIN: 26-0469816</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                    <span>Rock Island, Illinois</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                    <span>tudistribenfp.bond</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Hero Feature Photo Card -->
+                        <div class="lg:col-span-5">
+                            <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/15 bg-slate-800">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=900&q=80" 
+                                    alt="Youth mentorship and community development workshop" 
+                                    onerror="handleImageFallback(this, 'Tudis Tribe Nfp')"
+                                    class="w-full h-[370px] sm:h-[440px] object-cover"
+                                >
+                                <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg text-slate-800 flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-heading font-bold text-sm text-tribe-navy">Community First</p>
+                                        <p class="text-xs text-slate-600 mt-0.5">Empowering families, youth leadership, and local resilience across Illinois.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Impact Metrics Strip -->
+            <div class="bg-white border-b border-slate-200/80 py-12">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70">
+                            <div class="font-heading text-3xl sm:text-4xl font-extrabold text-tribe-navy">5,200+</div>
+                            <div class="text-xs sm:text-sm text-slate-600 mt-1.5 font-medium">Individuals &amp; Families Served</div>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-amber-50/60 border border-amber-200/70">
+                            <div class="font-heading text-3xl sm:text-4xl font-extrabold text-amber-600">1,400+</div>
+                            <div class="text-xs sm:text-sm text-slate-600 mt-1.5 font-medium">Youth Mentored &amp; Educated</div>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-teal-50/60 border border-teal-200/70">
+                            <div class="font-heading text-3xl sm:text-4xl font-extrabold text-tribe-teal">95%</div>
+                            <div class="text-xs sm:text-sm text-slate-600 mt-1.5 font-medium">Direct Program Allocation</div>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70">
+                            <div class="font-heading text-3xl sm:text-4xl font-extrabold text-tribe-navy">35+</div>
+                            <div class="text-xs sm:text-sm text-slate-600 mt-1.5 font-medium">Community Outreach Events</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mission Overview Section -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5">
+                        <div class="rounded-3xl overflow-hidden shadow-card border-4 border-white bg-slate-100">
+                            <img 
+                                src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=850&q=80" 
+                                alt="Community leaders collaborating on youth programs" 
+                                onerror="handleImageFallback(this, 'Community Partnership')"
+                                class="w-full h-[360px] object-cover"
+                            >
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 space-y-5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Our Purpose</span>
+                        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-tribe-navy leading-tight">
+                            Fostering Opportunity, Inclusion, and Growth in Rock Island
+                        </h2>
+                        <p class="text-slate-600 leading-relaxed text-base">
+                            At <strong>Tudis Tribe Nfp</strong>, we believe that true community resilience stems from strong families, empowered youth, and accessible educational resources. Too many neighborhood households face systemic hurdles that hinder their potential.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed text-base">
+                            Headquartered in <strong>Rock Island, Illinois</strong>, our nonprofit partners with local schools, civic leaders, and dedicated volunteers to provide after-school tutoring, family support workshops, and community resource distribution.
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-4">
+                            <button type="button" onclick="navigateTo('about')" class="px-6 py-3 rounded-xl bg-tribe-navy hover:bg-tribe-navyLight text-white font-semibold text-sm shadow transition-all cursor-pointer">
+                                Read Our Full Story
+                            </button>
+                            <button type="button" onclick="navigateTo('contact')" class="px-6 py-3 rounded-xl bg-white hover:bg-slate-50 text-tribe-navy border border-slate-300 font-semibold text-sm transition-all cursor-pointer">
+                                Partner With Us
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Programs & Initiatives -->
+            <div id="programs-section" class="bg-white border-y border-slate-200/80 py-16 lg:py-24">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-14">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Core Initiatives</span>
+                        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-tribe-navy mt-2">
+                            Our Community Programs
+                        </h2>
+                        <p class="text-slate-600 mt-3 text-base sm:text-lg">
+                            Click any program below to discover how Tudis Tribe Nfp directly serves individuals and families across Illinois.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7">
+                        <!-- Program Card 1 -->
+                        <div class="bg-slate-50 rounded-2xl overflow-hidden shadow-soft hover:shadow-card border border-slate-200/80 transition-all flex flex-col">
+                            <div class="h-48 overflow-hidden bg-slate-200">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=650&q=80" 
+                                    alt="Youth Mentorship & Tutoring" 
+                                    onerror="handleImageFallback(this, 'Youth Mentorship')"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                >
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col justify-between">
+                                <div>
+                                    <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-semibold mb-3">Youth Education</span>
+                                    <h3 class="font-heading font-bold text-lg text-tribe-navy mb-2">Youth Mentorship &amp; Tutoring</h3>
+                                    <p class="text-sm text-slate-600 leading-relaxed">
+                                        After-school academic coaching, STEM skill-building, and positive leadership mentoring for local students.
+                                    </p>
+                                </div>
+                                <button type="button" onclick="openProgramModal('mentorship')" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-amber-600 hover:text-amber-700 transition-colors cursor-pointer">
+                                    <span>Learn More</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Program Card 2 -->
+                        <div class="bg-slate-50 rounded-2xl overflow-hidden shadow-soft hover:shadow-card border border-slate-200/80 transition-all flex flex-col">
+                            <div class="h-48 overflow-hidden bg-slate-200">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=650&q=80" 
+                                    alt="Family Assistance & Resource Drives" 
+                                    onerror="handleImageFallback(this, 'Family Assistance')"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                >
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col justify-between">
+                                <div>
+                                    <span class="inline-block px-2.5 py-1 rounded-lg bg-teal-100 text-teal-800 text-xs font-semibold mb-3">Family Support</span>
+                                    <h3 class="font-heading font-bold text-lg text-tribe-navy mb-2">Family Assistance &amp; Drives</h3>
+                                    <p class="text-sm text-slate-600 leading-relaxed">
+                                        Seasonal food distribution, winter clothing drives, and emergency household goods for families in need.
+                                    </p>
+                                </div>
+                                <button type="button" onclick="openProgramModal('assistance')" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-amber-600 hover:text-amber-700 transition-colors cursor-pointer">
+                                    <span>Learn More</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Program Card 3 -->
+                        <div class="bg-slate-50 rounded-2xl overflow-hidden shadow-soft hover:shadow-card border border-slate-200/80 transition-all flex flex-col">
+                            <div class="h-48 overflow-hidden bg-slate-200">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=650&q=80" 
+                                    alt="Adult Skills & Workforce Training" 
+                                    onerror="handleImageFallback(this, 'Workforce Training')"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                >
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col justify-between">
+                                <div>
+                                    <span class="inline-block px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-semibold mb-3">Workforce Development</span>
+                                    <h3 class="font-heading font-bold text-lg text-tribe-navy mb-2">Adult Skills &amp; Job Readiness</h3>
+                                    <p class="text-sm text-slate-600 leading-relaxed">
+                                        Resume workshops, digital literacy classes, and career counseling to foster economic self-sufficiency.
+                                    </p>
+                                </div>
+                                <button type="button" onclick="openProgramModal('workforce')" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-amber-600 hover:text-amber-700 transition-colors cursor-pointer">
+                                    <span>Learn More</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Program Card 4 -->
+                        <div class="bg-slate-50 rounded-2xl overflow-hidden shadow-soft hover:shadow-card border border-slate-200/80 transition-all flex flex-col">
+                            <div class="h-48 overflow-hidden bg-slate-200">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=650&q=80" 
+                                    alt="Community Health & Wellness Workshops" 
+                                    onerror="handleImageFallback(this, 'Community Wellness')"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                >
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col justify-between">
+                                <div>
+                                    <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-semibold mb-3">Community Health</span>
+                                    <h3 class="font-heading font-bold text-lg text-tribe-navy mb-2">Wellness &amp; Health Seminars</h3>
+                                    <p class="text-sm text-slate-600 leading-relaxed">
+                                        Free health awareness seminars, nutrition education, and wellness activities for local families and seniors.
+                                    </p>
+                                </div>
+                                <button type="button" onclick="openProgramModal('wellness')" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-amber-600 hover:text-amber-700 transition-colors cursor-pointer">
+                                    <span>Learn More</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonials Section -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Community Voices</span>
+                    <h2 class="font-heading text-3xl font-bold text-tribe-navy mt-2">
+                        Stories of Transformation
+                    </h2>
+                    <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                        Hear from the families, students, and volunteers whose lives have been positively touched through Tudis Tribe Nfp.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-7 rounded-2xl shadow-soft border border-slate-200/80 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-amber-500 text-sm mb-4">★★★★★</div>
+                            <p class="text-slate-700 text-sm leading-relaxed italic">
+                                "The after-school tutoring program at Tudis Tribe Nfp gave my son the confidence and academic support he needed. The mentors truly treat every child like family."
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3.5">
+                            <img 
+                                src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80" 
+                                alt="Rachel Vance" 
+                                onerror="handleImageFallback(this, 'RV')"
+                                class="w-11 h-11 rounded-full object-cover border-2 border-amber-500"
+                            >
+                            <div>
+                                <p class="font-heading font-bold text-sm text-tribe-navy">Rachel Vance</p>
+                                <p class="text-xs text-slate-500">Rock Island Parent</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-7 rounded-2xl shadow-soft border border-slate-200/80 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-amber-500 text-sm mb-4">★★★★★</div>
+                            <p class="text-slate-700 text-sm leading-relaxed italic">
+                                "Participating in the adult workforce readiness workshops helped me polish my resume and secure a stable job. I am deeply grateful for their dedication to our community."
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3.5">
+                            <img 
+                                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" 
+                                alt="Marcus Sterling" 
+                                onerror="handleImageFallback(this, 'MS')"
+                                class="w-11 h-11 rounded-full object-cover border-2 border-tribe-navy"
+                            >
+                            <div>
+                                <p class="font-heading font-bold text-sm text-tribe-navy">Marcus Sterling</p>
+                                <p class="text-xs text-slate-500">Program Graduate</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-7 rounded-2xl shadow-soft border border-slate-200/80 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-amber-500 text-sm mb-4">★★★★★</div>
+                            <p class="text-slate-700 text-sm leading-relaxed italic">
+                                "Volunteering with Tudis Tribe Nfp has been an incredible journey. Seeing the smiles on families during our seasonal food drives makes every hour worthwhile."
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3.5">
+                            <img 
+                                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" 
+                                alt="Sophia Martinez" 
+                                onerror="handleImageFallback(this, 'SM')"
+                                class="w-11 h-11 rounded-full object-cover border-2 border-amber-600"
+                            >
+                            <div>
+                                <p class="font-heading font-bold text-sm text-tribe-navy">Sophia Martinez</p>
+                                <p class="text-xs text-slate-500">Community Volunteer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Home CTA Banner -->
+                <div class="mt-16 rounded-3xl bg-gradient-to-r from-tribe-navy via-tribe-navyLight to-amber-900 p-8 sm:p-12 text-white flex flex-col lg:flex-row items-center justify-between gap-8 shadow-card">
+                    <div class="max-w-2xl text-center lg:text-left">
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-semibold mb-2">
+                            501(c)(3) Tax-Deductible • EIN: 26-0469816
+                        </span>
+                        <h3 class="font-heading text-2xl sm:text-3xl font-bold">Ready to Make a Meaningful Difference?</h3>
+                        <p class="text-slate-200 mt-2 text-sm sm:text-base">
+                            Your support directly funds youth mentorship, family assistance drives, and workforce development in Rock Island, Illinois.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-4 shrink-0">
+                        <button type="button" onclick="openDonateModal()" class="px-6 py-3.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-lg transition-all cursor-pointer">
+                            Support Our Cause
+                        </button>
+                        <button type="button" onclick="navigateTo('contact')" class="px-6 py-3.5 rounded-xl bg-white text-tribe-navy hover:bg-slate-100 font-semibold text-sm shadow transition-all cursor-pointer">
+                            Contact Us
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 2: ABOUT US PAGE
+        ====================================================== -->
+        <section id="view-about" class="page-view">
+            <!-- Header Banner -->
+            <div class="bg-tribe-navy text-white py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold tracking-wide uppercase mb-3">
+                        About Our Organization
+                    </span>
+                    <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+                        About Tudis Tribe Nfp
+                    </h1>
+                    <p class="text-slate-300 mt-4 max-w-3xl text-base sm:text-lg leading-relaxed">
+                        Dedicated to community advancement, youth mentorship, and family empowerment in Rock Island, Illinois and surrounding regions.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Our History & Rock Island Roots -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-6">
+                        <div class="rounded-3xl overflow-hidden shadow-card border-4 border-white bg-slate-100">
+                            <img 
+                                src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80" 
+                                alt="Tudis Tribe Nfp Rock Island Headquarters and Team" 
+                                onerror="handleImageFallback(this, 'Rock Island Community Center')"
+                                class="w-full h-[390px] object-cover"
+                            >
+                        </div>
+                    </div>
+                    <div class="lg:col-span-6 space-y-5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Our Heritage &amp; Mission</span>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-tribe-navy">
+                            Rooted in Rock Island, Driven by Community
+                        </h2>
+                        <p class="text-slate-600 leading-relaxed">
+                            <strong>Tudis Tribe Nfp</strong> was established with the vision of creating an inclusive, supportive ecosystem where individuals of all backgrounds are equipped to overcome barriers and achieve self-sufficiency.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed">
+                            Operating from our headquarters at <strong>4480 48TH AVENUE CT STE 3, ROCK ISLAND IL 61201 United States</strong>, our nonprofit collaborates with local educators, volunteers, and civic partners to deliver impactful youth mentorship and family aid.
+                        </p>
+
+                        <!-- 501(c)(3) Nonprofit Accountability Box -->
+                        <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-amber-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-tribe-navy text-base">501(c)(3) Tax-Exempt Accountability</h3>
+                                <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+                                    <strong>Organization Name:</strong> Tudis Tribe Nfp<br>
+                                    <strong>Federal EIN:</strong> 26-0469816<br>
+                                    <strong>Official Domain:</strong> tudistribenfp.bond<br>
+                                    <strong>Address:</strong> 4480 48TH AVENUE CT STE 3, ROCK ISLAND IL 61201 United States
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission, Vision & Core Values -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+                    <div class="bg-white p-8 rounded-2xl shadow-soft border border-slate-200/80">
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-tribe-navy mb-3">Our Mission</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            To empower youth, strengthen families, and uplift underserved communities through dedicated mentorship, educational support, and vital resource distribution.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl shadow-soft border border-slate-200/80">
+                        <div class="w-12 h-12 rounded-xl bg-teal-50 text-tribe-teal flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-tribe-navy mb-3">Our Vision</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            A thriving, connected community where every individual has the opportunity to unlock their full potential and live with dignity and security.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl shadow-soft border border-slate-200/80">
+                        <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-tribe-navy mb-3">Core Values</h3>
+                        <ul class="text-sm text-slate-600 space-y-2.5">
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>Integrity &amp; Financial Transparency</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tribe-teal"></span>Compassionate Family Support</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>Inclusive Youth Empowerment</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tribe-teal"></span>Collaborative Community Building</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Leadership & Board Section -->
+                <div class="mt-20">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Leadership &amp; Stewardship</span>
+                        <h2 class="font-heading text-3xl font-bold text-tribe-navy mt-2">Board &amp; Community Directors</h2>
+                        <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                            Guided by experienced community leaders, educators, and nonprofit administrators dedicated to responsible stewardship.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-soft border border-slate-200/80 text-center">
+                            <img 
+                                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" 
+                                alt="Tudis Vance - Executive Director" 
+                                onerror="handleImageFallback(this, 'Executive Director')"
+                                class="w-full h-64 object-cover object-top"
+                            >
+                            <div class="p-6">
+                                <h3 class="font-heading font-bold text-lg text-tribe-navy">Tudis Vance, MSW</h3>
+                                <p class="text-xs font-bold text-amber-600 uppercase tracking-wide mt-1">Founder &amp; Executive Director</p>
+                                <p class="text-sm text-slate-600 mt-3">
+                                    Over 15 years of grassroots youth advocacy and family support leadership across Illinois.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-soft border border-slate-200/80 text-center">
+                            <img 
+                                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80" 
+                                alt="Darnell Higgins - Operations Director" 
+                                onerror="handleImageFallback(this, 'Operations Director')"
+                                class="w-full h-64 object-cover object-top"
+                            >
+                            <div class="p-6">
+                                <h3 class="font-heading font-bold text-lg text-tribe-navy">Darnell Higgins, MBA</h3>
+                                <p class="text-xs font-bold text-tribe-teal uppercase tracking-wide mt-1">Director of Operations</p>
+                                <p class="text-sm text-slate-600 mt-3">
+                                    Oversees 501(c)(3) compliance, fiscal transparency, and community partnership logistics.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-soft border border-slate-200/80 text-center">
+                            <img 
+                                src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80" 
+                                alt="Elena Rostova - Youth Programs Coordinator" 
+                                onerror="handleImageFallback(this, 'Youth Programs Lead')"
+                                class="w-full h-64 object-cover object-top"
+                            >
+                            <div class="p-6">
+                                <h3 class="font-heading font-bold text-lg text-tribe-navy">Elena Rostova, M.Ed</h3>
+                                <p class="text-xs font-bold text-amber-600 uppercase tracking-wide mt-1">Youth Programs Coordinator</p>
+                                <p class="text-sm text-slate-600 mt-3">
+                                    Directs after-school tutoring, educational enrichment, and student mentorship initiatives.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 3: CONTACT US PAGE
+        ====================================================== -->
+        <section id="view-contact" class="page-view">
+            <!-- Header Banner -->
+            <div class="bg-tribe-navy text-white py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold tracking-wide uppercase mb-3">
+                        Get In Touch
+                    </span>
+                    <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+                        Contact Tudis Tribe Nfp
+                    </h1>
+                    <p class="text-slate-300 mt-4 max-w-2xl text-base sm:text-lg">
+                        Have questions about our youth programs, family assistance, volunteering, or donations? Contact our Rock Island team directly.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <!-- Left Column: Official Organization Information Card -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-white p-8 rounded-3xl shadow-card border border-slate-200/80 space-y-6">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Official Nonprofit Directory</span>
+                                <h2 class="font-heading text-2xl font-bold text-tribe-navy mt-1">
+                                    Tudis Tribe Nfp
+                                </h2>
+                                <p class="text-sm text-slate-500 mt-1">
+                                    Official Web Portal: <span class="font-semibold text-slate-700">tudistribenfp.bond</span>
+                                </p>
+                            </div>
+
+                            <hr class="border-slate-100">
+
+                            <!-- Official Email with Clickable Mailto + One-Click Copy Button -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                </div>
+                                <div class="flex-grow min-w-0">
+                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Official Email Address</p>
+                                    <a href="mailto:query@tudistribenfp.bond" class="block font-semibold text-tribe-navy hover:text-amber-600 transition-colors break-all mt-0.5">
+                                        query@tudistribenfp.bond
+                                    </a>
+                                    <button type="button" onclick="copyEmailAddress()" id="copy-email-btn" class="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-amber-50 text-slate-700 hover:text-amber-700 text-xs font-semibold border border-slate-200 transition-all cursor-pointer">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                        <span id="copy-email-text">Copy Email Address</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Federal EIN -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-teal-50 text-tribe-teal flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Employer Identification Number (EIN)</p>
+                                    <p class="font-heading font-bold text-lg text-tribe-navy mt-0.5">
+                                        26-0469816
+                                    </p>
+                                    <p class="text-xs text-slate-500 mt-0.5">Registered 501(c)(3) Nonprofit Organization</p>
+                                </div>
+                            </div>
+
+                            <!-- Full Street Address -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Official Mailing Address</p>
+                                    <address class="not-italic font-semibold text-tribe-navy mt-0.5 leading-relaxed">
+                                        Tudis Tribe Nfp<br>
+                                        4480 48TH AVENUE CT STE 3<br>
+                                        ROCK ISLAND IL 61201<br>
+                                        United States
+                                    </address>
+                                </div>
+                            </div>
+
+                            <hr class="border-slate-100">
+
+                            <!-- Interactive Office Hours & Regional Service Card -->
+                            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200/80 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <p class="font-heading font-bold text-sm text-tribe-navy">Office &amp; Support Hours</p>
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                        Rock Island, IL
+                                    </span>
+                                </div>
+                                <p class="text-xs text-slate-600">Monday – Friday: 9:00 AM – 5:00 PM (CST)</p>
+                                <p class="text-xs text-slate-500 pt-1">
+                                    Email inquiries sent to <strong>query@tudistribenfp.bond</strong> are reviewed within 1 business day.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Validated Contact Form -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-white p-8 sm:p-10 rounded-3xl shadow-card border border-slate-200/80">
+                            <h2 class="font-heading text-2xl font-bold text-tribe-navy">Send Us a Message</h2>
+                            <p class="text-sm text-slate-600 mt-1">
+                                Fill out the form below to message our Rock Island team (<span class="font-semibold text-amber-600">query@tudistribenfp.bond</span>).
+                            </p>
+
+                            <!-- Confirmation Feedback Card -->
+                            <div id="contact-success-box" class="hidden mt-6 p-6 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950">
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-full bg-amber-600 text-white flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-heading font-bold text-lg text-tribe-navy">Inquiry Received — Thank You!</h3>
+                                        <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+                                            Your message has been logged for <strong>Tudis Tribe Nfp</strong> (<span class="font-semibold text-amber-600">query@tudistribenfp.bond</span>). A team member will respond shortly.
+                                        </p>
+                                        <button type="button" onclick="resetContactForm()" class="mt-4 px-4 py-2 rounded-lg bg-white border border-amber-300 text-xs font-bold text-amber-700 hover:bg-amber-100 transition-colors cursor-pointer">
+                                            Send Another Message
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="mt-6 space-y-5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="contact-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Full Name *</label>
+                                        <input type="text" id="contact-name" name="name" required placeholder="Sarah Jenkins" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm transition-all">
+                                    </div>
+                                    <div>
+                                        <label for="contact-email" class="block text-sm font-semibold text-slate-700 mb-1.5">Email Address *</label>
+                                        <input type="email" id="contact-email" name="email" required placeholder="sarah@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm transition-all">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="contact-phone" class="block text-sm font-semibold text-slate-700 mb-1.5">Phone Number (Optional)</label>
+                                        <input type="tel" id="contact-phone" name="phone" placeholder="(309) 555-0198" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm transition-all">
+                                    </div>
+                                    <div>
+                                        <label for="contact-subject" class="block text-sm font-semibold text-slate-700 mb-1.5">Inquiry Subject *</label>
+                                        <select id="contact-subject" name="subject" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm bg-white transition-all">
+                                            <option value="Youth Mentorship Programs">Youth Mentorship Programs</option>
+                                            <option value="Family Assistance & Drives">Family Assistance &amp; Drives</option>
+                                            <option value="Workforce & Adult Training">Workforce &amp; Adult Training</option>
+                                            <option value="Donations & Tax Receipts (EIN 26-0469816)">Donations &amp; Tax Receipts (EIN 26-0469816)</option>
+                                            <option value="General Inquiry">General Organization Inquiry</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="contact-message" class="block text-sm font-semibold text-slate-700 mb-1.5">Your Message *</label>
+                                    <textarea id="contact-message" name="message" rows="5" required placeholder="How can Tudis Tribe Nfp assist you or how would you like to partner with us?" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm transition-all"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                    <span>Send Message</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 4: PRIVACY POLICY PAGE
+        ====================================================== -->
+        <section id="view-privacy" class="page-view">
+            <div class="bg-tribe-navy text-white py-14">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold uppercase tracking-wide mb-3">
+                        Legal &amp; Compliance
+                    </span>
+                    <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight">Privacy Policy</h1>
+                    <p class="text-slate-300 mt-2 text-sm">
+                        Effective Date: January 1, 2025 • Tudis Tribe Nfp (tudistribenfp.bond)
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <div class="bg-white p-8 sm:p-12 rounded-3xl shadow-soft border border-slate-200/80 space-y-8 text-slate-700 leading-relaxed text-sm sm:text-base">
+                    
+                    <div>
+                        <h2 class="font-heading text-xl font-bold text-tribe-navy mb-3">1. Overview &amp; Scope</h2>
+                        <p>
+                            <strong>Tudis Tribe Nfp</strong> (EIN: 26-0469816), operating the official website <strong>tudistribenfp.bond</strong>, respects the privacy of every visitor, donor, volunteer, and community participant. This Privacy Policy describes how we collect, use, and safeguard personal information when you visit our website or interact with our nonprofit programs.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h2 class="font-heading text-xl font-bold text-tribe-navy mb-3">2. Information We Collect</h2>
+                        <p class="mb-2">We collect only information voluntarily provided or necessary for nonprofit administration:</p>
+                        <ul class="list-disc pl-6 space-y-2">
+                            <li><strong>Contact Details:</strong> Name, email address, phone number, and message contents submitted through our Contact Us page or emailed to <em>query@tudistribenfp.bond</em>.</li>
+                            <li><strong>Donation Records:</strong> Contributor contact details and gift amounts retained securely to issue official tax-deductible receipts in accordance with IRS 501(c)(3) guidelines.</li>
+                            <li><strong>Program Inquiries:</strong> Details provided when signing up for youth mentorship, family assistance drives, or adult workforce workshops.</li>
+                            <li><strong>Technical Data:</strong> Standard browser telemetry and device metadata used strictly to maintain website security and mobile responsiveness.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h2 class="font-heading text-xl font-bold text-tribe-navy mb-3">3. How We Use Information</h2>
+                        <ul class="list-disc pl-6 space-y-2">
+                            <li>To respond to community inquiries and coordinate assistance programs.</li>
+                            <li>To process charitable contributions and issue official tax receipts under EIN 26-0469816.</li>
+                            <li>To maintain the security and accessibility of <em>tudistribenfp.bond</em>.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h2 class="font-heading text-xl font-bold text-tribe-navy mb-3">4. Strict Non-Sharing Policy</h2>
+                        <p>
+                            <strong>Tudis Tribe Nfp</strong> never sells, trades, rents, or leases donor lists, volunteer rosters, or visitor personal information to any external commercial or political entities.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h2 class="font-heading text-xl font-bold text-tribe-navy mb-3">5. Data Security</h2>
+                        <p>
+                            We implement robust administrative, technical, and physical security measures to protect personal data against unauthorized access, loss, or disclosure.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                        <h2 class="font-heading text-lg font-bold text-tribe-navy mb-2">6. Privacy Inquiries</h2>
+                        <p class="text-sm">For questions regarding this Privacy Policy, please contact:</p>
+                        <div class="mt-3 text-sm font-medium text-tribe-navy space-y-1">
+                            <p><strong>Organization:</strong> Tudis Tribe Nfp (EIN: 26-0469816)</p>
+                            <p><strong>Email:</strong> <a href="mailto:query@tudistribenfp.bond" class="text-amber-600 underline">query@tudistribenfp.bond</a></p>
+                            <p><strong>Address:</strong> 4480 48TH AVENUE CT STE 3, ROCK ISLAND IL 61201 United States</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 5: TERMS OF USE PAGE
+        ====================================================== -->
+        <section id="view-terms" class="page-view">
+            <div class="bg-tribe-navy text-white py-14">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold uppercase tracking-wide mb-3">
+                        Legal &amp; Governance
+                    </span>
+                    <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight">Terms of Use</h1>
+                    <p class="text-slate-300 mt-2 text-sm">
+                        Effective Date: January 1, 2025 • Tudis Tribe Nfp (tudistribenfp.bond)
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <div class="bg-white p-8 sm:p-12 rounded-3xl shadow-soft border border-slate-200/80 space-y-8 text-slate-700 leading-relaxed text-sm sm:text-base">
+                    
+                    <div>
+                        <h2 class="font-heading text-xl font-bold text-tribe-navy mb-3">1. Acceptance of Terms</h2>
+                        <p>
+                            By accessing or using <strong>tudistribenfp.bond</strong>, operated by <strong>Tudis Tribe Nfp</strong> (EIN: 26-0469816), you agree to comply with and be bound by these Terms of Use. If you do not agree with any part of these terms, please discontinue use of this site.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h2 class="font-heading text-xl font-bold text-tribe-navy mb-3">2. Permitted Use</h2>
+                        <p>
+                            All website content—including text, graphics, program descriptions, and logos—is the property of Tudis Tribe Nfp. You may view and share informational materials for non-commercial community education with proper attribution.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h2 class="font-heading text-xl font-bold text-tribe-navy mb-3">3. Charitable Contributions</h2>
+                        <p>
+                            Contributions made to <strong>Tudis Tribe Nfp</strong> (EIN: 26-0469816) support our exempt nonprofit mission. Donations are tax-deductible to the fullest extent permitted by Internal Revenue Service regulations.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h2 class="font-heading text-xl font-bold text-tribe-navy mb-3">4. Limitation of Liability</h2>
+                        <p>
+                            Tudis Tribe Nfp provides this website on an "as is" and "as available" basis. We shall not be liable for any direct or indirect damages arising from your access to or use of this website.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h2 class="font-heading text-xl font-bold text-tribe-navy mb-3">5. Governing Law</h2>
+                        <p>
+                            These Terms of Use are governed by the laws of the <strong>State of Illinois, United States</strong>.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                        <h2 class="font-heading text-lg font-bold text-tribe-navy mb-2">6. Contact Information</h2>
+                        <p class="text-sm">For questions regarding these Terms of Use, please contact:</p>
+                        <div class="mt-3 text-sm font-medium text-tribe-navy space-y-1">
+                            <p><strong>Organization:</strong> Tudis Tribe Nfp (EIN: 26-0469816)</p>
+                            <p><strong>Email:</strong> <a href="mailto:query@tudistribenfp.bond" class="text-amber-600 underline">query@tudistribenfp.bond</a></p>
+                            <p><strong>Address:</strong> 4480 48TH AVENUE CT STE 3, ROCK ISLAND IL 61201 United States</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         GLOBAL FOOTER
+    ========================================================== -->
+    <footer class="bg-tribe-navy text-slate-300 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+                <!-- Col 1: Nonprofit Identity -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-600 flex items-center justify-center text-white">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </div>
+                        <div>
+                            <span class="block font-heading font-extrabold text-base sm:text-lg text-white">Tudis Tribe Nfp</span>
+                            <span class="block text-xs text-amber-400">tudistribenfp.bond</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-md">
+                        A 501(c)(3) nonprofit organization dedicated to youth mentorship, family assistance, and community development in Rock Island, Illinois.
+                    </p>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200">
+                        <span class="font-bold text-amber-400">Federal EIN:</span>
+                        <span class="font-semibold text-white">26-0469816</span>
+                    </div>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h3 class="font-heading font-bold text-white text-sm uppercase tracking-wider">Quick Links</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li>
+                            <button type="button" onclick="navigateTo('home')" class="hover:text-amber-400 transition-colors cursor-pointer">Home</button>
+                        </li>
+                        <li>
+                            <button type="button" onclick="navigateTo('about')" class="hover:text-amber-400 transition-colors cursor-pointer">About Us</button>
+                        </li>
+                        <li>
+                            <button type="button" onclick="navigateTo('contact')" class="hover:text-amber-400 transition-colors cursor-pointer">Contact Us</button>
+                        </li>
+                        <li>
+                            <button type="button" onclick="navigateTo('privacy')" class="hover:text-amber-400 transition-colors cursor-pointer">Privacy Policy</button>
+                        </li>
+                        <li>
+                            <button type="button" onclick="navigateTo('terms')" class="hover:text-amber-400 transition-colors cursor-pointer">Terms of Use</button>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Official Contact & Address -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h3 class="font-heading font-bold text-white text-sm uppercase tracking-wider">Official Contact &amp; Address</h3>
+                    <div class="space-y-3 text-sm text-slate-300">
+                        <p class="font-bold text-white">Tudis Tribe Nfp</p>
+                        <p class="flex items-start gap-2.5">
+                            <svg class="w-4 h-4 text-amber-400 shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            <span>4480 48TH AVENUE CT STE 3<br>ROCK ISLAND IL 61201<br>United States</span>
+                        </p>
+                        <p class="flex items-center gap-2.5">
+                            <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            <a href="mailto:query@tudistribenfp.bond" class="hover:text-amber-400 transition-colors break-all">
+                                query@tudistribenfp.bond
+                            </a>
+                        </p>
+                        <p class="flex items-center gap-2.5">
+                            <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            <span>EIN: <strong class="text-white">26-0469816</strong></span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+                <p>&copy; <span id="current-year">2026</span> Tudis Tribe Nfp (tudistribenfp.bond). All rights reserved.</p>
+                <div class="flex items-center gap-5">
+                    <button type="button" onclick="navigateTo('privacy')" class="hover:text-white transition-colors cursor-pointer">Privacy Policy</button>
+                    <button type="button" onclick="navigateTo('terms')" class="hover:text-white transition-colors cursor-pointer">Terms of Use</button>
+                    <button type="button" onclick="navigateTo('contact')" class="hover:text-white transition-colors cursor-pointer">Contact</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         INTERACTIVE MODAL 1: DONATE / SUPPORT OUR CAUSE
+    ========================================================== -->
+    <div id="donate-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-[viewFadeIn_0.25s_ease-out]">
+            <button type="button" onclick="closeDonateModal()" aria-label="Close Donation Modal" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <div id="donate-form-content">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold mb-2">
+                    501(c)(3) Tax-Deductible • EIN: 26-0469816
+                </span>
+                <h3 class="font-heading text-2xl font-bold text-tribe-navy">Support Tudis Tribe Nfp</h3>
+                <p class="text-sm text-slate-600 mt-1">
+                    Your contribution directly supports youth mentorship, family assistance drives, and community empowerment in Rock Island, IL.
+                </p>
+
+                <!-- Preset Amounts -->
+                <div class="mt-5">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Choose Contribution Tier</label>
+                    <div class="grid grid-cols-4 gap-2.5">
+                        <button type="button" onclick="selectDonationAmount(25)" class="donation-amt-btn py-2.5 rounded-xl border border-slate-300 font-bold text-sm text-slate-700 hover:border-amber-600 transition-all cursor-pointer">$25</button>
+                        <button type="button" onclick="selectDonationAmount(50)" class="donation-amt-btn py-2.5 rounded-xl border-2 border-amber-600 bg-amber-50 font-bold text-sm text-amber-900 transition-all cursor-pointer">$50</button>
+                        <button type="button" onclick="selectDonationAmount(100)" class="donation-amt-btn py-2.5 rounded-xl border border-slate-300 font-bold text-sm text-slate-700 hover:border-amber-600 transition-all cursor-pointer">$100</button>
+                        <button type="button" onclick="selectDonationAmount(250)" class="donation-amt-btn py-2.5 rounded-xl border border-slate-300 font-bold text-sm text-slate-700 hover:border-amber-600 transition-all cursor-pointer">$250</button>
+                    </div>
+                </div>
+
+                <form onsubmit="handleDonateSubmit(event)" class="mt-4 space-y-4">
+                    <div>
+                        <label for="custom-donation" class="block text-xs font-semibold text-slate-700 mb-1">Contribution Amount (USD)</label>
+                        <input type="number" id="custom-donation" value="50" min="5" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-amber-600 outline-none text-sm font-bold text-tribe-navy">
+                    </div>
+                    <div>
+                        <label for="donor-name" class="block text-xs font-semibold text-slate-700 mb-1">Donor Full Name / Organization *</label>
+                        <input type="text" id="donor-name" required placeholder="Alex Morgan" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-amber-600 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label for="donor-email" class="block text-xs font-semibold text-slate-700 mb-1">Email for Tax Receipt *</label>
+                        <input type="email" id="donor-email" required placeholder="alex@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-amber-600 outline-none text-sm">
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+                        <strong>Tax Receipt Notice:</strong> Tudis Tribe Nfp is a registered 501(c)(3) nonprofit (EIN: <strong>26-0469816</strong>). Checks can be mailed to: <em>4480 48TH AVENUE CT STE 3, ROCK ISLAND IL 61201 United States</em>.
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-600 to-amber-700 hover:brightness-105 text-white font-bold text-sm shadow-md transition-all cursor-pointer">
+                        Complete Contribution Pledge
+                    </button>
+                </form>
+            </div>
+
+            <!-- Confirmation View -->
+            <div id="donate-success-content" class="hidden text-center py-6 space-y-4">
+                <div class="w-14 h-14 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+                <h3 class="font-heading text-2xl font-bold text-tribe-navy">Thank You for Your Generosity!</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Your contribution pledge to <strong>Tudis Tribe Nfp</strong> (EIN: <strong>26-0469816</strong>) has been recorded. An official tax receipt will be sent to your email from <span class="font-semibold text-amber-600">query@tudistribenfp.bond</span>.
+                </p>
+                <button type="button" onclick="closeDonateModal()" class="px-6 py-2.5 rounded-xl bg-tribe-navy text-white font-semibold text-sm cursor-pointer">
+                    Close Window
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         INTERACTIVE MODAL 2: PROGRAM SPECIFICS
+    ========================================================== -->
+    <div id="program-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-[viewFadeIn_0.25s_ease-out]">
+            <button type="button" onclick="closeProgramModal()" aria-label="Close Program Modal" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <span id="program-modal-badge" class="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold mb-2">Initiative</span>
+            <h3 id="program-modal-title" class="font-heading text-2xl font-bold text-tribe-navy">Program Title</h3>
+            <p id="program-modal-desc" class="text-sm text-slate-600 mt-3 leading-relaxed">Program details...</p>
+            <div id="program-modal-highlights" class="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs text-slate-700"></div>
+            <div class="mt-6 flex flex-wrap gap-3">
+                <button type="button" onclick="closeProgramModal(); navigateTo('contact')" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm cursor-pointer">
+                    Request Program Info
+                </button>
+                <button type="button" onclick="closeProgramModal(); openDonateModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm cursor-pointer">
+                    Support This Program
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         TOAST NOTIFICATION COMPONENT
+    ========================================================== -->
+    <div id="toast-notification" role="status" aria-live="polite" class="toast-hidden fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-tribe-navy text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700">
+        <div class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+        </div>
+        <span id="toast-message" class="text-sm font-medium">Copied to clipboard!</span>
+    </div>
+
+    <!-- =========================================================
+         CLIENT-SIDE ROUTER & INTERACTIVE LOGIC
+    ========================================================== -->
+    <script>
+        // Dynamic copyright year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Reliable SVG/Gradient Image Fallback Generator (No external image URLs)
+        function handleImageFallback(imgElement, labelText) {
+            imgElement.onerror = null;
+            const safeLabel = encodeURIComponent(labelText || 'Tudis Tribe Nfp');
+            const svgData = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%231B2A4A"/><stop offset="100%" stop-color="%23D97706"/></linearGradient></defs><rect width="800" height="500" fill="url(%23g)"/><circle cx="400" cy="210" r="36" fill="rgba(255,255,255,0.15)"/><path d="M400 192v36M382 210h36" stroke="%23FFFFFF" stroke-width="5" stroke-linecap="round"/><text x="400" y="285" font-family="sans-serif" font-size="22" font-weight="bold" fill="%23FFFFFF" text-anchor="middle">${safeLabel}</text></svg>`;
+            imgElement.src = svgData;
+        }
+
+        // Program Details Dictionary
+        const programDetails = {
+            mentorship: {
+                badge: 'Youth Education',
+                title: 'Youth Mentorship & Tutoring',
+                desc: 'Our after-school mentorship and tutoring program pairs local Rock Island students with dedicated volunteer educators and professionals to build academic confidence, positive character, and leadership skills.',
+                highlights: [
+                    '• One-on-one academic coaching in math, reading, and science',
+                    '• STEM skill-building workshops and digital literacy modules',
+                    '• Positive leadership counseling and goal-setting seminars'
+                ]
+            },
+            assistance: {
+                badge: 'Family Support',
+                title: 'Family Assistance & Resource Drives',
+                desc: 'Rock Island families facing temporary economic hardship rely on our seasonal resource drives to secure nutritious groceries, winter clothing, school backpacks, and emergency household goods.',
+                highlights: [
+                    '• Seasonal food pantries and holiday meal distributions',
+                    '• Back-to-school backpack and school supply drives',
+                    '• Emergency assistance coordination and referral networks'
+                ]
+            },
+            workforce: {
+                badge: 'Workforce Development',
+                title: 'Adult Skills & Job Readiness',
+                desc: 'We empower adult community members with practical training sessions designed to enhance employability, build confidence, and secure sustainable livelihoods in the local economy.',
+                highlights: [
+                    '• Professional resume building and mock interview coaching',
+                    '• Computer literacy and digital skills training',
+                    '• Career counseling and local employer networking events'
+                ]
+            },
+            wellness: {
+                badge: 'Community Health',
+                title: 'Wellness & Health Seminars',
+                desc: 'Promoting holistic health across all generations. We host free community seminars covering preventive nutrition, mental wellness, and active living for local seniors and families.',
+                highlights: [
+                    '• Nutritional cooking and healthy meal planning workshops',
+                    '• Mental health awareness and stress management seminars',
+                    '• Active lifestyle and senior mobility fitness sessions'
+                ]
+            }
+        };
+
+        // Single-Page Multi-View Router with Hash Support
+        function navigateTo(pageId) {
+            const validPages = ['home', 'about', 'contact', 'privacy', 'terms'];
+            if (!validPages.includes(pageId)) pageId = 'home';
+
+            document.querySelectorAll('.page-view').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            const activeSection = document.getElementById('view-' + pageId);
+            if (activeSection) {
+                activeSection.classList.add('active');
+            }
+
+            // Update desktop active nav styling
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('data-nav') === pageId) {
+                    link.classList.add('active-nav');
+                } else {
+                    link.classList.remove('active-nav');
+                }
+            });
+
+            // Update mobile active nav styling
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                if (link.getAttribute('data-nav') === pageId) {
+                    link.classList.add('text-amber-700', 'bg-amber-50', 'font-semibold');
+                    link.classList.remove('text-slate-700', 'font-medium');
+                } else {
+                    link.classList.remove('text-amber-700', 'bg-amber-50', 'font-semibold');
+                    link.classList.add('text-slate-700', 'font-medium');
+                }
+            });
+
+            if (history.pushState) {
+                history.pushState(null, null, '#' + pageId);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Smooth scroll to programs section on Home view
+        function scrollToPrograms() {
+            navigateTo('home');
+            setTimeout(() => {
+                const el = document.getElementById('programs-section');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }, 60);
+        }
+
+        // Handle browser Back/Forward hash changes
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (hash) navigateTo(hash);
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const initialHash = window.location.hash.replace('#', '');
+            if (initialHash) navigateTo(initialHash);
+        });
+
+        // Mobile Hamburger Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            const btn = document.getElementById('mobile-menu-btn');
+
+            const isHidden = menu.classList.contains('hidden');
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                openIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+                btn.setAttribute('aria-expanded', 'true');
+            } else {
+                menu.classList.add('hidden');
+                openIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        // Toast Notification Utility
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+            toast.classList.remove('toast-hidden');
+            toast.classList.add('toast-visible');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('toast-visible');
+                toast.classList.add('toast-hidden');
+            }, 3000);
+        }
+
+        // One-Click Copy Official Email (using reliable execCommand fallback)
+        function copyEmailAddress() {
+            const email = 'query@tudistribenfp.bond';
+            const textArea = document.createElement('textarea');
+            textArea.value = email;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                const btnLabel = document.getElementById('copy-email-text');
+                if (btnLabel) {
+                    btnLabel.textContent = 'Copied!';
+                    setTimeout(() => {
+                        btnLabel.textContent = 'Copy Email Address';
+                    }, 2500);
+                }
+                showToast('Copied query@tudistribenfp.bond');
+            } catch (err) {
+                showToast('Email: query@tudistribenfp.bond');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // Contact Form Handlers
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            document.getElementById('contact-form').classList.add('hidden');
+            document.getElementById('contact-success-box').classList.remove('hidden');
+            showToast('Message sent to Tudis Tribe Nfp');
+        }
+
+        function resetContactForm() {
+            const form = document.getElementById('contact-form');
+            form.reset();
+            document.getElementById('contact-success-box').classList.add('hidden');
+            form.classList.remove('hidden');
+        }
+
+        // Donation Modal Handlers
+        function openDonateModal() {
+            const modal = document.getElementById('donate-modal');
+            document.getElementById('donate-form-content').classList.remove('hidden');
+            document.getElementById('donate-success-content').classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDonateModal() {
+            const modal = document.getElementById('donate-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function selectDonationAmount(amount) {
+            document.getElementById('custom-donation').value = amount;
+            document.querySelectorAll('.donation-amt-btn').forEach(btn => {
+                if (btn.textContent === '$' + amount) {
+                    btn.className = 'donation-amt-btn py-2.5 rounded-xl border-2 border-amber-600 bg-amber-50 font-bold text-sm text-amber-900 transition-all cursor-pointer';
+                } else {
+                    btn.className = 'donation-amt-btn py-2.5 rounded-xl border border-slate-300 font-bold text-sm text-slate-700 hover:border-amber-600 transition-all cursor-pointer';
+                }
+            });
+        }
+
+        function handleDonateSubmit(event) {
+            event.preventDefault();
+            document.getElementById('donate-form-content').classList.add('hidden');
+            document.getElementById('donate-success-content').classList.remove('hidden');
+            showToast('Thank you for your 501(c)(3) contribution pledge!');
+        }
+
+        // Program Details Modal Handlers
+        function openProgramModal(key) {
+            const data = programDetails[key];
+            if (!data) return;
+            document.getElementById('program-modal-badge').textContent = data.badge;
+            document.getElementById('program-modal-title').textContent = data.title;
+            document.getElementById('program-modal-desc').textContent = data.desc;
+            document.getElementById('program-modal-highlights').innerHTML = data.highlights
+                .map(item => `<p class="font-medium">${item}</p>`)
+                .join('');
+            const modal = document.getElementById('program-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProgramModal() {
+            const modal = document.getElementById('program-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modals when clicking outside the dialog card
+        window.addEventListener('click', (event) => {
+            const donateModal = document.getElementById('donate-modal');
+            const programModal = document.getElementById('program-modal');
+            if (event.target === donateModal) closeDonateModal();
+            if (event.target === programModal) closeProgramModal();
+        });
+    </script>
+</body>
+</html>
